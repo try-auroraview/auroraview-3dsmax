@@ -2,5 +2,6 @@ NOTICE
 
 Repository-owned source is Copyright (c) 2026 Long Hao (Hal Long).
 This project is part of AuroraView and is distributed under the MIT License.
-Autodesk 3ds Max and AuroraView Core are separately distributed.
+AuroraView Core is separately distributed under the MIT License.
+Autodesk 3ds Max, PySide and WebView2 are supplied by their respective vendors.
 Preserve their respective licenses and notices. No vendor endorsement is implied.

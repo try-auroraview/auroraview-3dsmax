@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auroraview-3dsmax"
+version = "0.1.0"
+description = "Native Autodesk 3ds Max Qt integration for AuroraView"
+readme = "README.md"
+requires-python = ">=3.7"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["auroraview[qt]>=0.5.11,<0.6.0"]
+
+[project.urls]
+Repository = "https://github.com/try-auroraview/auroraview-3dsmax"
+Issues = "https://github.com/try-auroraview/auroraview-3dsmax/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["auroraview_3dsmax"]
+include-package-data = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py37"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
