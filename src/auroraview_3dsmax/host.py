@@ -22,8 +22,7 @@ class MaxHostAdapter(CoreMaxHostAdapter):
             return None
 
     def run_deferred(self, func, *args, **kwargs):
-        # Core can fall back to a direct call without Qt. Never run user code
-        # on a worker in that case. Core alone chooses how to schedule it.
+        # Core schedules the callback. Check the actual receiver before touching Max.
         def invoke():
             require_ui_thread()
             return func(*args, **kwargs)
