@@ -12,7 +12,6 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import auroraview_3dsmax as max_host
-from auroraview_3dsmax._compat import get_host_entry
 
 with patch.dict(os.environ, AURORAVIEW_DISABLE_WARMUP="1"):
     from auroraview.adapter import AdapterPriority, get_host_registry
@@ -26,7 +25,7 @@ class RegistrationTests(unittest.TestCase):
         self.addCleanup(max_host.unregister)
 
     def entries(self):
-        return [get_host_entry(self.hosts, name) for name in self.hosts.names()]
+        return [self.hosts.get_entry(name) for name in self.hosts.names()]
 
     def test_import_alone_is_inert_even_without_dependencies(self):
         script = """
@@ -72,8 +71,13 @@ assert not set(sys.modules).intersection({
             self.assertEqual(selected.capabilities(), CoreMax().capabilities())
             self.assertIs(max_host.MaxDispatcherBackend, MaxDispatcherBackend)
             self.assertEqual(selected.dispatcher_backend(), "MaxDispatcherBackend")
+            from qtpy.QtCore import QCoreApplication
+
+            app = QCoreApplication.instance() or QCoreApplication([])
             callback = Mock()
             selected.run_deferred(callback, 42)
+            callback.assert_not_called()
+            app.processEvents()
             callback.assert_called_once_with(42)
         self.assertTrue(max_host.unregister())
         self.assertFalse(max_host.unregister())
@@ -124,7 +128,7 @@ assert not set(sys.modules).intersection({
         max_host.register()
         self.hosts.register(max_host.MaxHostAdapter, priority=197, name="max")
         self.assertFalse(max_host.unregister())
-        self.assertEqual(get_host_entry(self.hosts, "max"), (197, max_host.MaxHostAdapter, "max"))
+        self.assertEqual(self.hosts.get_entry("max"), (197, max_host.MaxHostAdapter, "max"))
 
     def test_does_not_rename_an_existing_alias(self):
         self.addCleanup(self.hosts.unregister, "studio")
@@ -140,9 +144,9 @@ assert not set(sys.modules).intersection({
         max_host.register()
         reload(sys.modules[max_host.MaxHostAdapter.__module__])
         max_host.register()
-        self.assertIs(get_host_entry(self.hosts, "max")[1], max_host.MaxHostAdapter)
+        self.assertIs(self.hosts.get_entry("max")[1], max_host.MaxHostAdapter)
         self.assertTrue(max_host.unregister())
-        self.assertIsNone(get_host_entry(self.hosts, "max"))
+        self.assertIsNone(self.hosts.get_entry("max"))
 
     def test_unload_cannot_rename_a_new_alias_for_the_original_spec(self):
         max_host.register()

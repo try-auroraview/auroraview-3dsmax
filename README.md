@@ -7,7 +7,7 @@ asset protocol. Max owns the main window, PySide binding and event loop.
 ## Install
 
 Use Python 3.7 or newer. For Max 2022, use wheels compatible with its 64-bit
-Windows CPython 3.7 interpreter. Stage the adapter, `auroraview[qt]>=0.5.11,<0.6.0`
+Windows CPython 3.7 interpreter. Stage the adapter, `auroraview[qt]>=0.5.22,<0.6.0`
 and their dependencies in a directory visible on Max's Python path. The Qt
 extra supplies QtPy. Use the existing Max PySide binding. Core also needs
 `typing-extensions` on Python 3.7 and the WebView2 runtime on Windows.
@@ -104,10 +104,9 @@ the adapter from the staged directory. Retain shared dependencies in use by
 other tools.
 
 The adapter uses `HostRegistry.get_entry(name)` to inspect ownership without
-loading host SDKs. Only older Core 0.5.x builds missing that method use the
-read-only snapshot in `_compat.py`. An empty result or a failed public lookup
-never triggers the legacy path. All changes use Core's public registration
-methods. A later owner or a changed priority is preserved on unload.
+loading host SDKs. Upgrade Core to 0.5.22 or later in the 0.5 series before
+updating this package. A lookup failure stops registration. The adapter
+keeps Core's Max dispatcher and restores only its own host entry on unload.
 
 ## Build and verify
 
@@ -115,7 +114,8 @@ Build outside Max using a modern interpreter with the `build` frontend
 (for example Python 3.12) and run `python -m build`. Install the wheel in
 a clean test environment with Core. From the repository root, run
 `python -B -m unittest discover -s tests -v`. The tests disable automatic
-Core warmup, substitute Max and Qt objects, and use temporary fixtures.
+Core warmup and substitute Max objects. Install QtPy and PySide6-Essentials
+for the queued callback test, which uses QCoreApplication without a GUI.
 
 The no-SDK suite checks Core registration, thread guards, entry URLs, child
 options, focus handoff and close/rollback behavior. Real Max acceptance
