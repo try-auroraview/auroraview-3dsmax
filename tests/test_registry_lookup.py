@@ -51,6 +51,15 @@ class PublicLookupTests(unittest.TestCase):
                 max_host.register()
         hosts.register.assert_not_called()
 
+    def test_malformed_alias_entry_cannot_be_used_for_registration(self):
+        hosts = Mock(spec_set=["get_entry", "names", "register"])
+        hosts.names.return_value = ["studio"]
+        hosts.get_entry.return_value = ("unexpected",)
+        with patch("auroraview.adapter.get_host_registry", return_value=hosts):
+            with self.assertRaisesRegex(RuntimeError, "Unexpected Core host entry"):
+                max_host.register()
+        hosts.register.assert_not_called()
+
     def test_unconfirmed_vacancy_cannot_replace_a_listed_slot(self):
         hosts = Mock(spec_set=["get_entry", "names", "register"])
         hosts.names.return_value = ["max"]

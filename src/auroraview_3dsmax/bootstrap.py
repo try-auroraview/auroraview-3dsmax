@@ -5,10 +5,10 @@ from .native import require_ui_thread
 _previous = None
 
 
-def _max_entry(hosts):
-    entry = hosts.get_entry("max")
-    if entry is not None and (not isinstance(entry, tuple) or len(entry) != 3 or entry[2] != "max"):
-        raise RuntimeError("Unexpected Core host entry for 'max'.")
+def _host_entry(hosts, name):
+    entry = hosts.get_entry(name)
+    if entry is not None and (not isinstance(entry, tuple) or len(entry) != 3 or entry[2] != name):
+        raise RuntimeError("Unexpected Core host entry for {!r}.".format(name))
     return entry
 
 
@@ -26,7 +26,7 @@ def _register_max(hosts, spec, priority, *, vacant=False):
         raise RuntimeError("Core lists 'max' but its owner could not be verified.")
     for name in names:
         if name != "max":
-            entry = hosts.get_entry(name)
+            entry = _host_entry(hosts, name)
             if entry is not None and entry[1] is spec:
                 raise RuntimeError("Max adapter is already registered under {!r}.".format(name))
     hosts.register(spec, priority=priority, name="max")
@@ -42,7 +42,7 @@ def register():
     from .host import MaxHostAdapter
 
     hosts = get_host_registry()
-    current = _max_entry(hosts)
+    current = _host_entry(hosts, "max")
     if _matches(current, MaxHostAdapter):
         return
     original = current
@@ -63,7 +63,7 @@ def unregister():
         return False
     require_ui_thread()
     hosts, old, installed = _previous
-    if not _matches(_max_entry(hosts), installed):
+    if not _matches(_host_entry(hosts, "max"), installed):
         _previous = None
         return False
     if old is None:
