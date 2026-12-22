@@ -1,0 +1,19 @@
+# Changelog
+
+## [0.1.1](https://github.com/try-auroraview/auroraview-3dsmax/compare/auroraview-3dsmax-v0.1.0...auroraview-3dsmax-v0.1.1) (2026-12-22)
+
+
+### Features
+
+* add native 3ds Max ownership and frontend embedding ([8caee19](https://github.com/try-auroraview/auroraview-3dsmax/commit/8caee1907a5d8d98c2591e3d7a4f4bd896eaa3f1))
+
+
+### Bug Fixes
+
+* validate all public Core host entries ([12ca4a1](https://github.com/try-auroraview/auroraview-3dsmax/commit/12ca4a149fc55ca830b457d5492ba564a7a70795))
+
+
+### Code Refactoring
+
+* use public Core host queries for 3ds Max ([2b9c540](https://github.com/try-auroraview/auroraview-3dsmax/commit/2b9c5406e86ef19581aa1e9b2cf52db81a7df115))
+* use public Core host queries for 3ds Max ([b64a745](https://github.com/try-auroraview/auroraview-3dsmax/commit/b64a7456fcf991d7cb8230bfdf9750daf02172f0))
