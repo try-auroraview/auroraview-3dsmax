@@ -126,8 +126,15 @@ jobs:
           mkdir -p pypi-dist
           cp dist/*.whl dist/*.tar.gz pypi-dist/
 
+      - name: Upload assets to existing GitHub Release
+        if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: gh release upload "$RELEASE_TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/auroraview-3dsmax-v') || needs.release-please.outputs.release_created == 'true' || inputs.release_tag != ''
+        if: github.event_name != 'workflow_dispatch' && (startsWith(github.ref, 'refs/tags/auroraview-3dsmax-v') || needs.release-please.outputs.release_created == 'true')
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: ${{ inputs.release_tag || (startsWith(github.ref, 'refs/tags/auroraview-3dsmax-v') && github.ref_name || needs.release-please.outputs.tag_name) }}
