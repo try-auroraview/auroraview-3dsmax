@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.2](https://github.com/try-auroraview/auroraview-3dsmax/compare/auroraview-3dsmax-v0.1.1...auroraview-3dsmax-v0.1.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* support replaying component releases ([525a1bf](https://github.com/try-auroraview/auroraview-3dsmax/commit/525a1bfa4cd4e64639ac219e1e4331290d870047))
+* trigger releases for component tags ([b5ee15b](https://github.com/try-auroraview/auroraview-3dsmax/commit/b5ee15bee00441e66c2b9bb5d095877e96c09ad8))
+* trigger releases for component tags ([d6a03db](https://github.com/try-auroraview/auroraview-3dsmax/commit/d6a03dbb35a1f6e2a9d43d2d58994b63aef8f043))
+
 ## [0.1.1](https://github.com/try-auroraview/auroraview-3dsmax/compare/auroraview-3dsmax-v0.1.0...auroraview-3dsmax-v0.1.1) (2026-12-22)
 
 
