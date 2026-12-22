@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3](https://github.com/try-auroraview/auroraview-3dsmax/compare/auroraview-3dsmax-v0.1.2...auroraview-3dsmax-v0.1.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* upload assets during release replay ([69dc249](https://github.com/try-auroraview/auroraview-3dsmax/commit/69dc249c52bb5537d2397670e927c1b2e84b4004))
+* upload assets during release replay ([2527d65](https://github.com/try-auroraview/auroraview-3dsmax/commit/2527d65228ce7ee34454793979f29eb677a3069c))
+
 ## [0.1.2](https://github.com/try-auroraview/auroraview-3dsmax/compare/auroraview-3dsmax-v0.1.1...auroraview-3dsmax-v0.1.2) (2026-12-22)
 
 

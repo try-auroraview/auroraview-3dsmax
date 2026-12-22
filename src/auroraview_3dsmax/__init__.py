@@ -10,7 +10,7 @@ from .native import (
     require_ui_thread,
 )
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 __all__ = [
     "MaxDispatcherBackend",
     "MaxDock",
