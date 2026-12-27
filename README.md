@@ -40,9 +40,16 @@ one entry. A vacant slot and Core's default Max entry are safe to use.
 If a different plugin owns the slot, its priority was customized or the same
 adapter is registered under another name, registration raises `RuntimeError`
 and leaves those registrations intact.
-`MaxHostAdapter` extends Core's Max adapter with the editor's HWND.
-`MaxDispatcherBackend` is the Core class. No dispatcher selection, discovery
+`MaxHostAdapter` is built on AuroraView Core's public
+`DispatcherBackedHostAdapter` and `QtHostAdapterMixin` base classes and adds
+the editor's HWND and UI-thread guards. `MaxDispatcherBackend` remains lazily
+re-exported from Core for compatibility. No dispatcher selection, discovery
 of unrelated hosts or process-wide environment override is required.
+
+For compatibility with Core 0.5.x, `register()` still checks whether an
+existing default `max` slot belongs to Core's built-in `MaxHostAdapter`. That
+lookup can be removed once Core stops registering a default `max` slot or
+exposes a dedicated slot-ownership API.
 
 Call the UI operations on Max's main thread. The adapter checks Python and
 Qt thread ownership before touching native widgets. It rejects worker
