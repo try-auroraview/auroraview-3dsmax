@@ -1,12 +1,17 @@
-"""Augment Core's existing Max contract with the native main-window handle."""
+"""Standalone 3ds Max host adapter built on public AuroraView base classes."""
 
-from auroraview.adapter.hosts import MaxHostAdapter as CoreMaxHostAdapter
+from auroraview.adapter import DispatcherBackedHostAdapter
+from auroraview.adapter.hosts import QtHostAdapterMixin
 
 from .native import get_max_window_handle, require_ui_thread
 
 
-class MaxHostAdapter(CoreMaxHostAdapter):
-    """Keep Core's metadata, detection and MaxDispatcherBackend."""
+class MaxHostAdapter(QtHostAdapterMixin, DispatcherBackedHostAdapter):
+    """Autodesk 3ds Max adapter keeping the ``max`` slot and UI-thread guards."""
+
+    dispatcher_spec = "auroraview.utils.thread_dispatcher.backends.max:MaxDispatcherBackend"
+    id = "max"
+    display_name = "Autodesk 3ds Max"
 
     def detect(self):
         try:

@@ -32,12 +32,24 @@ def _register_max(hosts, spec, priority, *, vacant=False):
     hosts.register(spec, priority=priority, name="max")
 
 
+def _core_max_host_adapter():
+    """Return Core's legacy built-in MaxHostAdapter when present.
+
+    Remove this compatibility lookup once Core stops registering a default
+    ``max`` slot or provides a dedicated slot-ownership API.
+    """
+    try:
+        from auroraview.adapter.hosts import MaxHostAdapter as CoreMaxHostAdapter
+    except ImportError:
+        return None
+    return CoreMaxHostAdapter
+
+
 def register():
     """Use only a vacant slot, Core's default Max entry or our own previous class."""
     global _previous
     require_ui_thread()
     from auroraview.adapter import AdapterPriority, get_host_registry
-    from auroraview.adapter.hosts import MaxHostAdapter as CoreMaxHostAdapter
 
     from .host import MaxHostAdapter
 
@@ -46,10 +58,11 @@ def register():
     if _matches(current, MaxHostAdapter):
         return
     original = current
+    core_max = _core_max_host_adapter()
     if _previous is not None and _previous[0] is hosts and _matches(current, _previous[2]):
         # After a module reload preserve the owner from the initial registration.
         original = _previous[1]
-    elif current is not None and not _matches(current, CoreMaxHostAdapter):
+    elif current is not None and (core_max is None or not _matches(current, core_max)):
         raise RuntimeError("Cannot register the Max adapter: another owner controls 'max'.")
 
     _register_max(hosts, MaxHostAdapter, AdapterPriority.MAX, vacant=current is None)

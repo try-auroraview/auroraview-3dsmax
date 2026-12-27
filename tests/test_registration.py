@@ -14,7 +14,11 @@ from unittest.mock import Mock, patch
 import auroraview_3dsmax as max_host
 
 with patch.dict(os.environ, AURORAVIEW_DISABLE_WARMUP="1"):
-    from auroraview.adapter import AdapterPriority, get_host_registry
+    from auroraview.adapter import (
+        AdapterPriority,
+        DispatcherBackedHostAdapter,
+        get_host_registry,
+    )
     from auroraview.adapter.hosts import MaxHostAdapter as CoreMax
     from auroraview.utils.thread_dispatcher.backends.max import MaxDispatcherBackend
 
@@ -67,7 +71,10 @@ assert not set(sys.modules).intersection({
             self.assertIn((AdapterPriority.MAX, max_host.MaxHostAdapter, "max"), after)
             selected = self.hosts.detect(env_override="max").value
             self.assertIs(type(selected), max_host.MaxHostAdapter)
-            self.assertIsInstance(selected, CoreMax)
+            self.assertIsInstance(selected, DispatcherBackedHostAdapter)
+            self.assertNotIsInstance(selected, CoreMax)
+            self.assertEqual(selected.id, "max")
+            self.assertEqual(selected.display_name, "Autodesk 3ds Max")
             self.assertEqual(selected.capabilities(), CoreMax().capabilities())
             self.assertIs(max_host.MaxDispatcherBackend, MaxDispatcherBackend)
             self.assertEqual(selected.dispatcher_backend(), "MaxDispatcherBackend")
